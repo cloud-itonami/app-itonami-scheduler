@@ -1,0 +1,108 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-scheduler
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.itonamischeduler.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-scheduler")
+  (:iri-base "https://itonami.cloud/ns/itonami-scheduler#")
+
+  (class :itonami-scheduler/ScheduledJob
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-scheduler/DomainGovernedArtifact])
+    (:primary-key :itonami-scheduler/entityId)
+    (:required [:itonami-scheduler/entityId :itonami-scheduler/jobName :itonami-scheduler/cronExpression :itonami-scheduler/targetMethod :itonami-scheduler/targetUrl :itonami-scheduler/ownerDid :itonami-scheduler/isActive])
+    (:invariant "A ScheduledJob must always have a non-empty cronExpression and a valid targetUrl; isActive cannot transition from true to false without at l")
+    (:meaning "Invariant enforcer for the public job catalog"))
+
+  (class :itonami-scheduler/EncryptedJobRun
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-scheduler/DomainGovernedArtifact])
+    (:primary-key :itonami-scheduler/entityId)
+    (:required [:itonami-scheduler/entityId :itonami-scheduler/encryptedPayload :itonami-scheduler/startedAt :itonami-scheduler/completedAt :itonami-scheduler/durationMs :itonami-scheduler/exitStatus :itonami-scheduler/recipientDids])
+    (:invariant "An EncryptedJobRun's encryptedPayload must never be exposed through any read path that does not verify the requesting DID is either the owne")
+    (:meaning "Access-control invariant for encrypted run records"))
+
+  (class :itonami-scheduler/SchedulerAutomation
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-scheduler/DomainGovernedArtifact])
+    (:primary-key :itonami-scheduler/entityId)
+    (:required [:itonami-scheduler/entityId :itonami-scheduler/automationName :itonami-scheduler/retryPolicy :itonami-scheduler/maxRetries :itonami-scheduler/notificationChannel :itonami-scheduler/isEnabled])
+    (:invariant "Once a ConsentCapability's isRevoked is set to true, no further outbound invocations may be dispatched under that capability's scope, regard")
+    (:meaning "Safety invariant for capability lifecycle"))
+
+  (class :itonami-scheduler/ConsentCapability
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-scheduler/DomainGovernedArtifact])
+    (:primary-key :itonami-scheduler/entityId)
+    (:required [:itonami-scheduler/entityId :itonami-scheduler/grantedDid :itonami-scheduler/consumerDid :itonami-scheduler/scope :itonami-scheduler/expiresAt :itonami-scheduler/isRevoked])
+    (:invariant "A SchedulerAutomation with isEnabled=false must not apply retryPolicy or notificationChannel to any of its governedJobs; existing governed j")
+    (:meaning "Governance invariant for automation rules"))
+
+  (class :itonami-scheduler/ResourceUtilizationPlan
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-scheduler/DomainGovernedArtifact])
+    (:primary-key :itonami-scheduler/entityId)
+    (:required [:itonami-scheduler/entityId :itonami-scheduler/planName :itonami-scheduler/windowStart :itonami-scheduler/windowEnd :itonami-scheduler/estimatedCpuMs :itonami-scheduler/estimatedNetworkBytes :itonami-scheduler/isApproved])
+    (:invariant "A ResourceUtilizationPlan with isApproved=true must not have its windowStart, windowEnd, estimatedCpuMs, or estimatedNetworkBytes modified w")
+    (:meaning "Resource planning invariant"))
+
+  (relation :itonami-scheduler/scheduledJobHasRuns
+    (:from :itonami-scheduler/ScheduledJob)
+    (:to :itonami-scheduler/EncryptedJobRun)
+    (:foreign-key :itonami-scheduler/entityId))
+
+  (relation :itonami-scheduler/schedulerAutomationGovernsJob
+    (:from :itonami-scheduler/SchedulerAutomation)
+    (:to :itonami-scheduler/ScheduledJob)
+    (:foreign-key :itonami-scheduler/entityId))
+
+  (relation :itonami-scheduler/consentCapabilityAuthorizesJob
+    (:from :itonami-scheduler/ConsentCapability)
+    (:to :itonami-scheduler/ScheduledJob)
+    (:foreign-key :itonami-scheduler/entityId))
+
+  (relation :itonami-scheduler/resourcePlanCoversJob
+    (:from :itonami-scheduler/ResourceUtilizationPlan)
+    (:to :itonami-scheduler/ScheduledJob)
+    (:foreign-key :itonami-scheduler/entityId))
+
+  (relation :itonami-scheduler/encryptedRunBelongsToAutomation
+    (:from :itonami-scheduler/EncryptedJobRun)
+    (:to :itonami-scheduler/SchedulerAutomation)
+    (:foreign-key :itonami-scheduler/entityId))
+
+  (action :itonami-scheduler/activate-scheduled-job
+    (:target :itonami-scheduler/ScheduledJob)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets the isActive property to true, enabling the scheduler runtime to begin firing the job according to its cron expression."))
+
+  (action :itonami-scheduler/revoke-consent-capability
+    (:target :itonami-scheduler/ConsentCapability)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets isRevoked to true, immediately halting the scheduler runtime's ability to consume auth tokens or fire outbound calls under this capability."))
+
+  (action :itonami-scheduler/approve-resource-plan
+    (:target :itonami-scheduler/ResourceUtilizationPlan)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets isApproved to true, authorizing the scheduler runtime to provision resources according to the plan's forecasts."))
+
+  (action :itonami-scheduler/seal-encrypted-run
+    (:target :itonami-scheduler/EncryptedJobRun)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks the encrypted run record as finalized by populating completedAt and exitStatus, making the sealed payload available for decryption by authorized recipients."))
+
+  (action :itonami-scheduler/disable-scheduler-automation
+    (:target :itonami-scheduler/SchedulerAutomation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets isEnabled to false, preventing the automation from applying retry policies or notification routing to any governed jobs."))
+
+)

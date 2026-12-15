@@ -1,0 +1,82 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-scheduler-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiScheduler",
+  "ontologySha256": "e63ebcbb59b2e7ef33b55a63d0eb1345fcff2662248957d36d17a36b2e2f8c8e",
+  "ontologyMetadataSha256": "4b3eee70862313b488d5e2023a96ee0444bac17d60c2a8356c6a693992a4474d",
+  "sdkTreeSha256": "917fd6ca85668acee679883bd2e249f9a9f44eefc81627bcc408745765be53bc",
+  "fileCount": 18,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "399234a5f782303a5c0236852765d72e549ed6e0f5ff36809acfd98f8fa6a24b"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "8208f796f62dc193190268d54e6f986cc25f607e243280cb184489df32646583"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "6ff76da88d4ce1d64fadc7a55319ce1955aac3a760507dc549b8cb37694480a9"
+    },
+    {
+      "path": "sdk/ontology/actions/activateScheduledJob.ts",
+      "sha256": "b3e8480668e2ea886404abeeb45efa6f4055f6a384c0d2d235c7c70150ec6ceb"
+    },
+    {
+      "path": "sdk/ontology/actions/approveResourcePlan.ts",
+      "sha256": "00d226bc9d885849414915ce9d1f125459562441638c2b6994382749ec758825"
+    },
+    {
+      "path": "sdk/ontology/actions/disableSchedulerAutomation.ts",
+      "sha256": "a15b43de313e1d85699ac5a180f47c49e08c8dc95e356e0f3416ac4bfcca5b63"
+    },
+    {
+      "path": "sdk/ontology/actions/revokeConsentCapability.ts",
+      "sha256": "6be1623314474a40682558cb32434aad569b87ec06c881f4c5f5fd8e8beb40d4"
+    },
+    {
+      "path": "sdk/ontology/actions/sealEncryptedRun.ts",
+      "sha256": "dd9890b6dd8b569fd4becbced69ebbc934d00a603f484730d847d8b349b6e296"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "783fa27441d1ec699352f7d45d0b9c6b391300444c273c7a5cc7519393a5157c"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "6bdcdeb86a5202f0cbfabb2838f9dba9af4e8303e0b06df209781a8fb2ce315e"
+    },
+    {
+      "path": "sdk/ontology/objects/ConsentCapability.ts",
+      "sha256": "aa1fe46b3011356a3c8c7b24e030b8dfae4a0275dd41057df68b37007208cf2d"
+    },
+    {
+      "path": "sdk/ontology/objects/EncryptedJobRun.ts",
+      "sha256": "88211b386a84264433e09dc0446c9679e9dd89ce85bcefa445b463f27d8dd034"
+    },
+    {
+      "path": "sdk/ontology/objects/ResourceUtilizationPlan.ts",
+      "sha256": "6ce8ea67731495b37df6854960fef68d94227d614847ff602c9be2261bc7ecad"
+    },
+    {
+      "path": "sdk/ontology/objects/ScheduledJob.ts",
+      "sha256": "31be12c8d0ec64e94c2d77e5d6ef249bd8cc1369d13be0a9e97aa38d1b6b2f22"
+    },
+    {
+      "path": "sdk/ontology/objects/SchedulerAutomation.ts",
+      "sha256": "07bfacdceb8dcf231740af05b6fd4e9d3e665ccfe4d611e444b804ce7a8240a7"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
