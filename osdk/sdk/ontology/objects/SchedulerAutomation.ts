@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ScheduledJob } from './ScheduledJob.js';
+import type { ConsentCapability } from './ConsentCapability.js';
 import type { EncryptedJobRun } from './EncryptedJobRun.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -19,21 +19,23 @@ import type {
 export namespace SchedulerAutomation {
   export type PropertyKeys =
     | 'automationName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isEnabled'
-    | 'maxRetries'
-    | 'notificationChannel'
-    | 'retryPolicy'
+    | 'lastTriggeredAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'triggerCondition'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governingAutomation: ScheduledJob.ObjectSet;
-    readonly originatedRuns: $SingleLinkAccessor<EncryptedJobRun>;
+    readonly governedAutomations: $SingleLinkAccessor<ConsentCapability>;
+    readonly triggeringAutomation: EncryptedJobRun.ObjectSet;
   }
 
   export interface Props {
@@ -43,6 +45,12 @@ export namespace SchedulerAutomation {
      *   display name: 'AutomationName'
      */
     readonly automationName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,21 +90,27 @@ export namespace SchedulerAutomation {
     /**
      *   property status: active
      *
-     *   display name: 'MaxRetries'
+     *   display name: 'LastTriggeredAt'
      */
-    readonly maxRetries: $PropType['integer'] | undefined;
+    readonly lastTriggeredAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NotificationChannel'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly notificationChannel: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RetryPolicy'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly retryPolicy: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TriggerCondition'
+     */
+    readonly triggerCondition: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +153,7 @@ export interface SchedulerAutomation extends $ObjectTypeDefinition {
     strictProps: SchedulerAutomation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SchedulerAutomation';
-    description: 'A high-level automation rule that governs how a set of scheduled jobs are managed, including retry policies and notification routing.';
+    description: 'An automation rule that governs scheduled job behavior, including auto-scaling, retry policies, and news-feed autogeneration triggers.';
     displayName: 'Scheduler Automation';
     icon: {
       type: 'blueprint';
@@ -148,14 +162,14 @@ export interface SchedulerAutomation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governingAutomation: $ObjectMetadata.Link<ScheduledJob, true>;
-      originatedRuns: $ObjectMetadata.Link<EncryptedJobRun, false>;
+      governedAutomations: $ObjectMetadata.Link<ConsentCapability, false>;
+      triggeringAutomation: $ObjectMetadata.Link<EncryptedJobRun, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -167,6 +181,12 @@ export interface SchedulerAutomation extends $ObjectTypeDefinition {
        *   display name: 'AutomationName'
        */
       automationName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,21 +226,27 @@ export interface SchedulerAutomation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MaxRetries'
+       *   display name: 'LastTriggeredAt'
        */
-      maxRetries: $PropertyDef<'integer', 'nullable', 'single'>;
+      lastTriggeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NotificationChannel'
+       *   display name: 'OntologyVerificationState'
        */
-      notificationChannel: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RetryPolicy'
+       *   display name: 'RepositoryAnchorId'
        */
-      retryPolicy: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TriggerCondition'
+       */
+      triggerCondition: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

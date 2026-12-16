@@ -2,7 +2,7 @@
   "actionTypes": {
     "activate-scheduled-job": {
       "apiName": "activate-scheduled-job",
-      "description": "Sets the isActive property to true, enabling the scheduler runtime to begin firing the job according to its cron expression.",
+      "description": "Activates a scheduled job, enabling its cron expression to fire outbound invocations.",
       "displayName": "Activate Scheduled Job",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -127,12 +136,30 @@
           "required": true,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "ownerDid": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "OwnerDid",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -178,7 +205,7 @@
     },
     "approve-resource-plan": {
       "apiName": "approve-resource-plan",
-      "description": "Sets isApproved to true, authorizing the scheduler runtime to provision resources according to the plan's forecasts.",
+      "description": "Approves a resource utilization plan, committing compute and storage budgets for the planning horizon.",
       "displayName": "Approve Resource Plan",
       "operations": [
         {
@@ -187,6 +214,24 @@
         }
       ],
       "parameters": {
+        "approvedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ApprovedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -214,22 +259,22 @@
           "required": true,
           "typeClasses": []
         },
-        "estimatedCpuMs": {
+        "estimatedCpuHours": {
           "dataType": {
-            "type": "integer"
+            "type": "double"
           },
           "description": "",
-          "displayName": "EstimatedCpuMs",
-          "required": false,
+          "displayName": "EstimatedCpuHours",
+          "required": true,
           "typeClasses": []
         },
-        "estimatedNetworkBytes": {
+        "estimatedStorageGiB": {
           "dataType": {
-            "type": "integer"
+            "type": "double"
           },
           "description": "",
-          "displayName": "EstimatedNetworkBytes",
-          "required": false,
+          "displayName": "EstimatedStorageGiB",
+          "required": true,
           "typeClasses": []
         },
         "executionMode": {
@@ -303,6 +348,15 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "planName": {
           "dataType": {
             "type": "string"
@@ -310,6 +364,24 @@
           "description": "",
           "displayName": "PlanName",
           "required": true,
+          "typeClasses": []
+        },
+        "planningHorizonDays": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "PlanningHorizonDays",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -329,24 +401,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "windowEnd": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "WindowEnd",
-          "required": true,
-          "typeClasses": []
-        },
-        "windowStart": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "WindowStart",
-          "required": true,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.approve-resource-plan",
@@ -354,7 +408,7 @@
     },
     "disable-scheduler-automation": {
       "apiName": "disable-scheduler-automation",
-      "description": "Sets isEnabled to false, preventing the automation from applying retry policies or notification routing to any governed jobs.",
+      "description": "Disables an automation rule, preventing it from triggering further job executions or policy changes.",
       "displayName": "Disable Scheduler Automation",
       "operations": [
         {
@@ -370,6 +424,15 @@
           "description": "",
           "displayName": "AutomationName",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -467,33 +530,42 @@
           },
           "description": "",
           "displayName": "IsEnabled",
-          "required": false,
-          "typeClasses": []
-        },
-        "maxRetries": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "MaxRetries",
           "required": true,
           "typeClasses": []
         },
-        "notificationChannel": {
+        "lastTriggeredAt": {
           "dataType": {
-            "type": "string"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "NotificationChannel",
+          "displayName": "LastTriggeredAt",
           "required": false,
           "typeClasses": []
         },
-        "retryPolicy": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RetryPolicy",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "triggerCondition": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TriggerCondition",
           "required": true,
           "typeClasses": []
         },
@@ -521,7 +593,7 @@
     },
     "revoke-consent-capability": {
       "apiName": "revoke-consent-capability",
-      "description": "Sets isRevoked to true, immediately halting the scheduler runtime's ability to consume auth tokens or fire outbound calls under this capability.",
+      "description": "Revokes a previously granted consent capability, blocking associated automations and encrypted-read access.",
       "displayName": "Revoke Consent Capability",
       "operations": [
         {
@@ -530,12 +602,21 @@
         }
       ],
       "parameters": {
-        "consumerDid": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ConsumerDid",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "capabilityScope": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CapabilityScope",
           "required": true,
           "typeClasses": []
         },
@@ -593,15 +674,6 @@
             }
           }
         },
-        "expiresAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ExpiresAt",
-          "required": false,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -637,12 +709,21 @@
             }
           }
         },
-        "grantedDid": {
+        "grantedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "GrantedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "grantedByDid": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "GrantedDid",
+          "displayName": "GrantedByDid",
           "required": true,
           "typeClasses": []
         },
@@ -655,12 +736,39 @@
           "required": false,
           "typeClasses": []
         },
-        "scope": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Scope",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "revokedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RevokedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "revokedByDid": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RevokedByDid",
           "required": true,
           "typeClasses": []
         },
@@ -688,7 +796,7 @@
     },
     "seal-encrypted-run": {
       "apiName": "seal-encrypted-run",
-      "description": "Marks the encrypted run record as finalized by populating completedAt and exitStatus, making the sealed payload available for decryption by authorized recipients.",
+      "description": "Applies end-to-end encryption to a job run record, making it readable only by the owner DID and explicit recipients.",
       "displayName": "Seal Encrypted Run",
       "operations": [
         {
@@ -697,6 +805,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "completedAt": {
           "dataType": {
             "type": "timestamp"
@@ -715,15 +832,6 @@
           "required": true,
           "typeClasses": []
         },
-        "durationMs": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "DurationMs",
-          "required": false,
-          "typeClasses": []
-        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
@@ -733,13 +841,13 @@
           "required": true,
           "typeClasses": []
         },
-        "encryptedPayload": {
+        "encryptedPayloadDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "EncryptedPayload",
-          "required": true,
+          "displayName": "EncryptedPayloadDigest",
+          "required": false,
           "typeClasses": []
         },
         "entityId": {
@@ -778,15 +886,6 @@
             }
           }
         },
-        "exitStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExitStatus",
-          "required": false,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -822,21 +921,57 @@
             }
           }
         },
-        "recipientDids": {
+        "isSealed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsSealed",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RecipientDids",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "startedAt": {
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "retryCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "RetryCount",
+          "required": false,
+          "typeClasses": []
+        },
+        "runTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "StartedAt",
+          "displayName": "RunTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "status": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Status",
           "required": true,
           "typeClasses": []
         },
@@ -865,117 +1000,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-scheduler under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ConsentCapability": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -984,11 +1111,19 @@
       },
       "linkTypes": [
         {
+          "apiName": "governingCapability",
+          "cardinality": "MANY",
+          "displayName": "governingCapability",
+          "linkTypeRid": "ri.ConsentCapability.consent-capability-governs-automation.SchedulerAutomation",
+          "objectTypeApiName": "SchedulerAutomation",
+          "status": "ACTIVE"
+        },
+        {
           "apiName": "authorizingCapability",
           "cardinality": "MANY",
           "displayName": "authorizingCapability",
-          "linkTypeRid": "ri.ConsentCapability.consent-capability-authorizes-job.ScheduledJob",
-          "objectTypeApiName": "ScheduledJob",
+          "linkTypeRid": "ri.ConsentCapability.consent-capability-authorizes-run.EncryptedJobRun",
+          "objectTypeApiName": "EncryptedJobRun",
           "status": "ACTIVE"
         }
       ],
@@ -996,7 +1131,7 @@
         "aliases": [],
         "apiName": "ConsentCapability",
         "datasources": [],
-        "description": "A consent-gated capability token that authorizes the scheduler runtime to consume auth tokens and fire outbound HTTP calls on behalf of a job owner.",
+        "description": "A consent-gated capability record that governs whether a specific automation or data access is authorized by the job owner.",
         "displayName": "Consent Capability",
         "icon": {
           "color": "#2D72D2",
@@ -1006,12 +1141,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "consumerDid": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ConsumerDid",
-            "rid": "ri.ConsentCapability.consumerDid",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ConsentCapability.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "capabilityScope": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CapabilityScope",
+            "rid": "ri.ConsentCapability.capabilityScope",
             "status": {
               "type": "active"
             },
@@ -1066,18 +1213,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "expiresAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ExpiresAt",
-            "rid": "ri.ConsentCapability.expiresAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1090,12 +1225,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "grantedDid": {
+          "grantedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "GrantedAt",
+            "rid": "ri.ConsentCapability.grantedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "grantedByDid": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GrantedDid",
-            "rid": "ri.ConsentCapability.grantedDid",
+            "displayName": "GrantedByDid",
+            "rid": "ri.ConsentCapability.grantedByDid",
             "status": {
               "type": "active"
             },
@@ -1114,12 +1261,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "scope": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Scope",
-            "rid": "ri.ConsentCapability.scope",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ConsentCapability.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ConsentCapability.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "revokedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RevokedAt",
+            "rid": "ri.ConsentCapability.revokedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "revokedByDid": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RevokedByDid",
+            "rid": "ri.ConsentCapability.revokedByDid",
             "status": {
               "type": "active"
             },
@@ -1160,7 +1343,7 @@
     "EncryptedJobRun": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1178,11 +1361,21 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "originatingAutomation",
-          "cardinality": "MANY",
-          "displayName": "originatingAutomation",
-          "linkTypeRid": "ri.EncryptedJobRun.encrypted-run-belongs-to-automation.SchedulerAutomation",
+          "apiName": "triggeredRuns",
+          "cardinality": "ONE",
+          "displayName": "triggeredRuns",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SchedulerAutomation.automation-triggers-run.EncryptedJobRun",
           "objectTypeApiName": "SchedulerAutomation",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "authorizedRuns",
+          "cardinality": "ONE",
+          "displayName": "authorizedRuns",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ConsentCapability.consent-capability-authorizes-run.EncryptedJobRun",
+          "objectTypeApiName": "ConsentCapability",
           "status": "ACTIVE"
         }
       ],
@@ -1190,7 +1383,7 @@
         "aliases": [],
         "apiName": "EncryptedJobRun",
         "datasources": [],
-        "description": "An end-to-end encrypted record of a single job execution, containing response body, error text, and timing data sealed for owner and explicit recipients only.",
+        "description": "A sealed, end-to-end encrypted record of a single job execution, including response body, error text, and timing.",
         "displayName": "Encrypted Job Run",
         "icon": {
           "color": "#2D72D2",
@@ -1200,6 +1393,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.EncryptedJobRun.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "completedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1224,18 +1429,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "durationMs": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "DurationMs",
-            "rid": "ri.EncryptedJobRun.durationMs",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
@@ -1248,12 +1441,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "encryptedPayload": {
+          "encryptedPayloadDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EncryptedPayload",
-            "rid": "ri.EncryptedJobRun.encryptedPayload",
+            "displayName": "EncryptedPayloadDigest",
+            "rid": "ri.EncryptedJobRun.encryptedPayloadDigest",
             "status": {
               "type": "active"
             },
@@ -1284,18 +1477,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "exitStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExitStatus",
-            "rid": "ri.EncryptedJobRun.exitStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1308,24 +1489,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "recipientDids": {
+          "isSealed": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "RecipientDids",
-            "rid": "ri.EncryptedJobRun.recipientDids",
+            "displayName": "IsSealed",
+            "rid": "ri.EncryptedJobRun.isSealed",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "startedAt": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.EncryptedJobRun.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.EncryptedJobRun.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "retryCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "RetryCount",
+            "rid": "ri.EncryptedJobRun.retryCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "runTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "StartedAt",
-            "rid": "ri.EncryptedJobRun.startedAt",
+            "displayName": "RunTimestamp",
+            "rid": "ri.EncryptedJobRun.runTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "status": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Status",
+            "rid": "ri.EncryptedJobRun.status",
             "status": {
               "type": "active"
             },
@@ -1366,7 +1595,7 @@
     "ResourceUtilizationPlan": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1375,9 +1604,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "coveringPlan",
+          "apiName": "parentPlan",
           "cardinality": "MANY",
-          "displayName": "coveringPlan",
+          "displayName": "parentPlan",
           "linkTypeRid": "ri.ResourceUtilizationPlan.resource-plan-covers-job.ScheduledJob",
           "objectTypeApiName": "ScheduledJob",
           "status": "ACTIVE"
@@ -1387,7 +1616,7 @@
         "aliases": [],
         "apiName": "ResourceUtilizationPlan",
         "datasources": [],
-        "description": "A planning artifact that forecasts and tracks compute and network resource consumption across scheduled jobs over a time window.",
+        "description": "A plan describing projected resource consumption and allocation for scheduled jobs across compute and storage budgets.",
         "displayName": "Resource Utilization Plan",
         "icon": {
           "color": "#2D72D2",
@@ -1397,6 +1626,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "approvedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ApprovedAt",
+            "rid": "ri.ResourceUtilizationPlan.approvedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ResourceUtilizationPlan.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1433,24 +1686,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "estimatedCpuMs": {
+          "estimatedCpuHours": {
             "dataType": {
-              "type": "integer"
+              "type": "double"
             },
-            "displayName": "EstimatedCpuMs",
-            "rid": "ri.ResourceUtilizationPlan.estimatedCpuMs",
+            "displayName": "EstimatedCpuHours",
+            "rid": "ri.ResourceUtilizationPlan.estimatedCpuHours",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "estimatedNetworkBytes": {
+          "estimatedStorageGiB": {
             "dataType": {
-              "type": "integer"
+              "type": "double"
             },
-            "displayName": "EstimatedNetworkBytes",
-            "rid": "ri.ResourceUtilizationPlan.estimatedNetworkBytes",
+            "displayName": "EstimatedStorageGiB",
+            "rid": "ri.ResourceUtilizationPlan.estimatedStorageGiB",
             "status": {
               "type": "active"
             },
@@ -1493,12 +1746,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ResourceUtilizationPlan.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "planName": {
             "dataType": {
               "type": "string"
             },
             "displayName": "PlanName",
             "rid": "ri.ResourceUtilizationPlan.planName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "planningHorizonDays": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "PlanningHorizonDays",
+            "rid": "ri.ResourceUtilizationPlan.planningHorizonDays",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ResourceUtilizationPlan.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1528,30 +1817,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "windowEnd": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "WindowEnd",
-            "rid": "ri.ResourceUtilizationPlan.windowEnd",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "windowStart": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "WindowStart",
-            "rid": "ri.ResourceUtilizationPlan.windowStart",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.ResourceUtilizationPlan",
@@ -1563,7 +1828,7 @@
     "ScheduledJob": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1580,24 +1845,6 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "governedJobs",
-          "cardinality": "ONE",
-          "displayName": "governedJobs",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SchedulerAutomation.scheduler-automation-governs-job.ScheduledJob",
-          "objectTypeApiName": "SchedulerAutomation",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "authorizedJobs",
-          "cardinality": "ONE",
-          "displayName": "authorizedJobs",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ConsentCapability.consent-capability-authorizes-job.ScheduledJob",
-          "objectTypeApiName": "ConsentCapability",
-          "status": "ACTIVE"
-        },
-        {
           "apiName": "coveredJobs",
           "cardinality": "ONE",
           "displayName": "coveredJobs",
@@ -1605,13 +1852,31 @@
           "linkTypeRid": "ri.ResourceUtilizationPlan.resource-plan-covers-job.ScheduledJob",
           "objectTypeApiName": "ResourceUtilizationPlan",
           "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.itonami-scheduler-to-repository-anchor.ScheduledJob",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.itonami-scheduler-to-canonical-parent.ScheduledJob",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
+          "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
         "apiName": "ScheduledJob",
         "datasources": [],
-        "description": "A public, plaintext catalog entry describing a scheduled job: its name, cron expression, target method/URL, and owning DID.",
+        "description": "A public, plaintext catalog entry describing what is scheduled: name, cron expression, target method/URL, and owner DID.",
         "displayName": "Scheduled Job",
         "icon": {
           "color": "#2D72D2",
@@ -1621,6 +1886,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ScheduledJob.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1717,12 +1994,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ScheduledJob.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "ownerDid": {
             "dataType": {
               "type": "string"
             },
             "displayName": "OwnerDid",
             "rid": "ri.ScheduledJob.ownerDid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ScheduledJob.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1787,7 +2088,7 @@
     "SchedulerAutomation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1796,19 +2097,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "governingAutomation",
-          "cardinality": "MANY",
-          "displayName": "governingAutomation",
-          "linkTypeRid": "ri.SchedulerAutomation.scheduler-automation-governs-job.ScheduledJob",
-          "objectTypeApiName": "ScheduledJob",
+          "apiName": "governedAutomations",
+          "cardinality": "ONE",
+          "displayName": "governedAutomations",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ConsentCapability.consent-capability-governs-automation.SchedulerAutomation",
+          "objectTypeApiName": "ConsentCapability",
           "status": "ACTIVE"
         },
         {
-          "apiName": "originatedRuns",
-          "cardinality": "ONE",
-          "displayName": "originatedRuns",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.EncryptedJobRun.encrypted-run-belongs-to-automation.SchedulerAutomation",
+          "apiName": "triggeringAutomation",
+          "cardinality": "MANY",
+          "displayName": "triggeringAutomation",
+          "linkTypeRid": "ri.SchedulerAutomation.automation-triggers-run.EncryptedJobRun",
           "objectTypeApiName": "EncryptedJobRun",
           "status": "ACTIVE"
         }
@@ -1817,7 +2118,7 @@
         "aliases": [],
         "apiName": "SchedulerAutomation",
         "datasources": [],
-        "description": "A high-level automation rule that governs how a set of scheduled jobs are managed, including retry policies and notification routing.",
+        "description": "An automation rule that governs scheduled job behavior, including auto-scaling, retry policies, and news-feed autogeneration triggers.",
         "displayName": "Scheduler Automation",
         "icon": {
           "color": "#2D72D2",
@@ -1833,6 +2134,18 @@
             },
             "displayName": "AutomationName",
             "rid": "ri.SchedulerAutomation.automationName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SchedulerAutomation.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1911,36 +2224,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "maxRetries": {
+          "lastTriggeredAt": {
             "dataType": {
-              "type": "integer"
+              "type": "timestamp"
             },
-            "displayName": "MaxRetries",
-            "rid": "ri.SchedulerAutomation.maxRetries",
+            "displayName": "LastTriggeredAt",
+            "rid": "ri.SchedulerAutomation.lastTriggeredAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "notificationChannel": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "NotificationChannel",
-            "rid": "ri.SchedulerAutomation.notificationChannel",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SchedulerAutomation.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "retryPolicy": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RetryPolicy",
-            "rid": "ri.SchedulerAutomation.retryPolicy",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SchedulerAutomation.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "triggerCondition": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TriggerCondition",
+            "rid": "ri.SchedulerAutomation.triggerCondition",
             "status": {
               "type": "active"
             },
@@ -1977,54 +2302,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "itonamiSchedulerGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "itonamiSchedulerGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.itonami-scheduler-to-repository-anchor.ScheduledJob",
+          "objectTypeApiName": "ScheduledJob",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "itonamiSchedulerDomainItems",
+          "cardinality": "MANY",
+          "displayName": "itonamiSchedulerDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.itonami-scheduler-to-canonical-parent.ScheduledJob",
+          "objectTypeApiName": "ScheduledJob",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiScheduler",
-    "description": "A domain ontology for the Itonami scheduled-job plane, modeling public job catalog metadata and encrypted per-execution run records with owner-scoped access control.",
+    "description": "A governed ontology for the Itonami scheduled-job plane, separating public job-catalog metadata from sealed encrypted execution records and consent-gated automation.",
     "displayName": "Itonami Scheduler Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-scheduler-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

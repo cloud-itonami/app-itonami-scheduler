@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ScheduledJob } from './ScheduledJob.js';
+import type { SchedulerAutomation } from './SchedulerAutomation.js';
+import type { EncryptedJobRun } from './EncryptedJobRun.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +18,41 @@ import type {
 
 export namespace ConsentCapability {
   export type PropertyKeys =
-    | 'consumerDid'
+    | 'canonicalTargetId'
+    | 'capabilityScope'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'expiresAt'
     | 'governanceStatus'
-    | 'grantedDid'
+    | 'grantedAt'
+    | 'grantedByDid'
     | 'isRevoked'
-    | 'scope'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revokedAt'
+    | 'revokedByDid'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly authorizingCapability: ScheduledJob.ObjectSet;
+    readonly authorizingCapability: EncryptedJobRun.ObjectSet;
+    readonly governingCapability: SchedulerAutomation.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConsumerDid'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly consumerDid: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CapabilityScope'
+     */
+    readonly capabilityScope: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,21 +80,21 @@ export namespace ConsentCapability {
     /**
      *   property status: active
      *
-     *   display name: 'ExpiresAt'
-     */
-    readonly expiresAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GrantedDid'
+     *   display name: 'GrantedAt'
      */
-    readonly grantedDid: $PropType['string'] | undefined;
+    readonly grantedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'GrantedByDid'
+     */
+    readonly grantedByDid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +104,27 @@ export namespace ConsentCapability {
     /**
      *   property status: active
      *
-     *   display name: 'Scope'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly scope: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RevokedAt'
+     */
+    readonly revokedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RevokedByDid'
+     */
+    readonly revokedByDid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +167,7 @@ export interface ConsentCapability extends $ObjectTypeDefinition {
     strictProps: ConsentCapability.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ConsentCapability';
-    description: 'A consent-gated capability token that authorizes the scheduler runtime to consume auth tokens and fire outbound HTTP calls on behalf of a job owner.';
+    description: 'A consent-gated capability record that governs whether a specific automation or data access is authorized by the job owner.';
     displayName: 'Consent Capability';
     icon: {
       type: 'blueprint';
@@ -146,13 +176,14 @@ export interface ConsentCapability extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      authorizingCapability: $ObjectMetadata.Link<ScheduledJob, true>;
+      authorizingCapability: $ObjectMetadata.Link<EncryptedJobRun, true>;
+      governingCapability: $ObjectMetadata.Link<SchedulerAutomation, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +192,15 @@ export interface ConsentCapability extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ConsumerDid'
+       *   display name: 'CanonicalTargetId'
        */
-      consumerDid: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CapabilityScope'
+       */
+      capabilityScope: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,21 +228,21 @@ export interface ConsentCapability extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExpiresAt'
-       */
-      expiresAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GrantedDid'
+       *   display name: 'GrantedAt'
        */
-      grantedDid: $PropertyDef<'string', 'nullable', 'single'>;
+      grantedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'GrantedByDid'
+       */
+      grantedByDid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +252,27 @@ export interface ConsentCapability extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Scope'
+       *   display name: 'OntologyVerificationState'
        */
-      scope: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RevokedAt'
+       */
+      revokedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RevokedByDid'
+       */
+      revokedByDid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

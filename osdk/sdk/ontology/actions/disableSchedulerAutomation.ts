@@ -17,6 +17,12 @@ export namespace disableSchedulerAutomation {
       nullable: false;
       type: 'string';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -50,23 +56,29 @@ export namespace disableSchedulerAutomation {
     isEnabled: {
       displayName: 'IsEnabled';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
-    maxRetries: {
-      displayName: 'MaxRetries';
+    lastTriggeredAt: {
+      displayName: 'LastTriggeredAt';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'timestamp';
     };
-    notificationChannel: {
-      displayName: 'NotificationChannel';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    retryPolicy: {
-      displayName: 'RetryPolicy';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    triggerCondition: {
+      displayName: 'TriggerCondition';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,10 +98,12 @@ export namespace disableSchedulerAutomation {
   };
 
   /**
-   * Sets isEnabled to false, preventing the automation from applying retry policies or notification routing to any governed jobs.
+   * Disables an automation rule, preventing it from triggering further job executions or policy changes.
    */
   export interface Params {
     readonly automationName: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,13 +115,15 @@ export namespace disableSchedulerAutomation {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isEnabled?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isEnabled: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly maxRetries: ActionParam.PrimitiveType<'integer'>;
+    readonly lastTriggeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly notificationChannel?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly retryPolicy: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly triggerCondition: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace disableSchedulerAutomation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Sets isEnabled to false, preventing the automation from applying retry policies or notification routing to any governed jobs.
+     * Disables an automation rule, preventing it from triggering further job executions or policy changes.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: disableSchedulerAutomation.Params,
@@ -132,29 +148,31 @@ export namespace disableSchedulerAutomation {
 }
 
 /**
- * Sets isEnabled to false, preventing the automation from applying retry policies or notification routing to any governed jobs.
+ * Disables an automation rule, preventing it from triggering further job executions or policy changes.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} automationName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isEnabled]
- * @param {ActionParam.PrimitiveType<"integer">} maxRetries
- * @param {ActionParam.PrimitiveType<"string">} [notificationChannel]
- * @param {ActionParam.PrimitiveType<"string">} retryPolicy
+ * @param {ActionParam.PrimitiveType<"boolean">} isEnabled
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastTriggeredAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} triggerCondition
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface disableSchedulerAutomation extends ActionDefinition<disableSchedulerAutomation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'disableSchedulerAutomation';
-    description: 'Sets isEnabled to false, preventing the automation from applying retry policies or notification routing to any governed jobs.';
+    description: 'Disables an automation rule, preventing it from triggering further job executions or policy changes.';
     displayName: 'Disable Scheduler Automation';
     modifiedEntities: {
       SchedulerAutomation: {

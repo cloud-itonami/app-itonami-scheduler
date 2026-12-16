@@ -11,8 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace revokeConsentCapability {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    consumerDid: {
-      displayName: 'ConsumerDid';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    capabilityScope: {
+      displayName: 'CapabilityScope';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -41,20 +47,20 @@ export namespace revokeConsentCapability {
       nullable: false;
       type: 'string';
     };
-    expiresAt: {
-      displayName: 'ExpiresAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    grantedDid: {
-      displayName: 'GrantedDid';
+    grantedAt: {
+      displayName: 'GrantedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    grantedByDid: {
+      displayName: 'GrantedByDid';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -65,8 +71,26 @@ export namespace revokeConsentCapability {
       nullable: true;
       type: 'boolean';
     };
-    scope: {
-      displayName: 'Scope';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    revokedAt: {
+      displayName: 'RevokedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    revokedByDid: {
+      displayName: 'RevokedByDid';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,10 +110,12 @@ export namespace revokeConsentCapability {
   };
 
   /**
-   * Sets isRevoked to true, immediately halting the scheduler runtime's ability to consume auth tokens or fire outbound calls under this capability.
+   * Revokes a previously granted consent capability, blocking associated automations and encrypted-read access.
    */
   export interface Params {
-    readonly consumerDid: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly capabilityScope: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -99,15 +125,21 @@ export namespace revokeConsentCapability {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly expiresAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly grantedDid: ActionParam.PrimitiveType<'string'>;
+    readonly grantedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly grantedByDid: ActionParam.PrimitiveType<'string'>;
 
     readonly isRevoked?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly scope: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly revokedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly revokedByDid: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace revokeConsentCapability {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Sets isRevoked to true, immediately halting the scheduler runtime's ability to consume auth tokens or fire outbound calls under this capability.
+     * Revokes a previously granted consent capability, blocking associated automations and encrypted-read access.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: revokeConsentCapability.Params,
@@ -132,29 +164,33 @@ export namespace revokeConsentCapability {
 }
 
 /**
- * Sets isRevoked to true, immediately halting the scheduler runtime's ability to consume auth tokens or fire outbound calls under this capability.
+ * Revokes a previously granted consent capability, blocking associated automations and encrypted-read access.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} consumerDid
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} capabilityScope
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} [expiresAt]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} grantedDid
+ * @param {ActionParam.PrimitiveType<"timestamp">} [grantedAt]
+ * @param {ActionParam.PrimitiveType<"string">} grantedByDid
  * @param {ActionParam.PrimitiveType<"boolean">} [isRevoked]
- * @param {ActionParam.PrimitiveType<"string">} scope
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [revokedAt]
+ * @param {ActionParam.PrimitiveType<"string">} revokedByDid
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface revokeConsentCapability extends ActionDefinition<revokeConsentCapability.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'revokeConsentCapability';
-    description: "Sets isRevoked to true, immediately halting the scheduler runtime's ability to consume auth tokens or fire outbound calls under this capability.";
+    description: 'Revokes a previously granted consent capability, blocking associated automations and encrypted-read access.';
     displayName: 'Revoke Consent Capability';
     modifiedEntities: {
       ConsentCapability: {

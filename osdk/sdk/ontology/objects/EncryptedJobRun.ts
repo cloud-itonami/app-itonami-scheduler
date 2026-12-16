@@ -3,6 +3,7 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ScheduledJob } from './ScheduledJob.js';
 import type { SchedulerAutomation } from './SchedulerAutomation.js';
+import type { ConsentCapability } from './ConsentCapability.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,26 +19,36 @@ import type {
 
 export namespace EncryptedJobRun {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'completedAt'
     | 'createdAt'
-    | 'durationMs'
     | 'egressPermitted'
-    | 'encryptedPayload'
+    | 'encryptedPayloadDigest'
     | 'entityId'
     | 'executionMode'
-    | 'exitStatus'
     | 'governanceStatus'
-    | 'recipientDids'
-    | 'startedAt'
+    | 'isSealed'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'retryCount'
+    | 'runTimestamp'
+    | 'status'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly authorizedRuns: $SingleLinkAccessor<ConsentCapability>;
     readonly childRuns: $SingleLinkAccessor<ScheduledJob>;
-    readonly originatingAutomation: SchedulerAutomation.ObjectSet;
+    readonly triggeredRuns: $SingleLinkAccessor<SchedulerAutomation>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,21 +64,15 @@ export namespace EncryptedJobRun {
     /**
      *   property status: active
      *
-     *   display name: 'DurationMs'
-     */
-    readonly durationMs: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EncryptedPayload'
+     *   display name: 'EncryptedPayloadDigest'
      */
-    readonly encryptedPayload: $PropType['string'] | undefined;
+    readonly encryptedPayloadDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -83,27 +88,45 @@ export namespace EncryptedJobRun {
     /**
      *   property status: active
      *
-     *   display name: 'ExitStatus'
-     */
-    readonly exitStatus: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecipientDids'
+     *   display name: 'IsSealed'
      */
-    readonly recipientDids: $PropType['string'] | undefined;
+    readonly isSealed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RetryCount'
+     */
+    readonly retryCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RunTimestamp'
+     */
+    readonly runTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Status'
+     */
+    readonly status: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +169,7 @@ export interface EncryptedJobRun extends $ObjectTypeDefinition {
     strictProps: EncryptedJobRun.StrictProps;
     requiredProps: 'entityId';
     apiName: 'EncryptedJobRun';
-    description: 'An end-to-end encrypted record of a single job execution, containing response body, error text, and timing data sealed for owner and explicit recipients only.';
+    description: 'A sealed, end-to-end encrypted record of a single job execution, including response body, error text, and timing.';
     displayName: 'Encrypted Job Run';
     icon: {
       type: 'blueprint';
@@ -155,19 +178,26 @@ export interface EncryptedJobRun extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      authorizedRuns: $ObjectMetadata.Link<ConsentCapability, false>;
       childRuns: $ObjectMetadata.Link<ScheduledJob, false>;
-      originatingAutomation: $ObjectMetadata.Link<SchedulerAutomation, true>;
+      triggeredRuns: $ObjectMetadata.Link<SchedulerAutomation, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,21 +213,15 @@ export interface EncryptedJobRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DurationMs'
-       */
-      durationMs: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EncryptedPayload'
+       *   display name: 'EncryptedPayloadDigest'
        */
-      encryptedPayload: $PropertyDef<'string', 'nullable', 'single'>;
+      encryptedPayloadDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,27 +237,45 @@ export interface EncryptedJobRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExitStatus'
-       */
-      exitStatus: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecipientDids'
+       *   display name: 'IsSealed'
        */
-      recipientDids: $PropertyDef<'string', 'nullable', 'single'>;
+      isSealed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RetryCount'
+       */
+      retryCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RunTimestamp'
+       */
+      runTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Status'
+       */
+      status: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
