@@ -1,0 +1,60 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-scheduler
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.itonamischeduler.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-scheduler")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 8)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 1693)
+    (:md/sha256 "02a71661d99279f51674eaf66d7b03c7cfe706283eaf863cc829eabfa9260db5"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "MIGRATION-TODO.md")
+    (:md/role :doc)
+    (:md/bytes 580)
+    (:md/sha256 "c065f380067ae1aa4fd978c991674324b7e58194a70ed1a9efa920aa7b4cc767"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 6581)
+    (:md/sha256 "a26e230fca70966303d8d9a78dd2e73fb81b86ed3adb64262658a7873ca46bac"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "RESOURCE_UTILIZATION_PLANNING_DESIGN.md")
+    (:md/role :doc)
+    (:md/bytes 7693)
+    (:md/sha256 "68b2d3de71d67f4726954058be5f64094a69b238aa45c4546854cf62cd81986d"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "WASMCLOUD_NEWS_AUTOGEN_SCHEDULER_DESIGN.md")
+    (:md/role :doc)
+    (:md/bytes 4417)
+    (:md/sha256 "48184a80239108d4734ab122b0c196b6021d4994eede65054f0c7959e17065aa"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "appview/README.md")
+    (:md/role :readme)
+    (:md/bytes 1011)
+    (:md/sha256 "2cec86568f8b367f7fb772367c073307f3dc649ed48c62310df094366c0fb6fa"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 9050)
+    (:md/sha256 "e032bb0ccf25517210d8abc090c1ef58a2cccd7f61bf89dd2ef0f492994baff5"))
+
+  (instance :gov/DocumentationArtifact :md/doc-8
+    (:md/path "docs/oracle-cljs-release-20261117.md")
+    (:md/role :doc)
+    (:md/bytes 1521)
+    (:md/sha256 "17ad58ee574754c3204c1afb14027db62a589f81b0f50e1548476d29d1d08529"))
+
+)

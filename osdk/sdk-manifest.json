@@ -1,10 +1,10 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-scheduler-v1",
   "ontologyApiName": "cloudItonamiAppItonamiScheduler",
-  "ontologySha256": "e63ebcbb59b2e7ef33b55a63d0eb1345fcff2662248957d36d17a36b2e2f8c8e",
-  "ontologyMetadataSha256": "4b3eee70862313b488d5e2023a96ee0444bac17d60c2a8356c6a693992a4474d",
-  "sdkTreeSha256": "917fd6ca85668acee679883bd2e249f9a9f44eefc81627bcc408745765be53bc",
-  "fileCount": 18,
+  "ontologySha256": "b9064370ef0b287bde4f9b13ec34a94bbf143dfddefb1a6414ffc664d8860202",
+  "ontologyMetadataSha256": "75e860bb42258ae4fba58ae4d1eb67232c2a4943b3023bcb5a970e4792d232fc",
+  "sdkTreeSha256": "e26506bc4ff9441c37411c4e831caf3799436393a22f61be974ae003bd0fb678",
+  "fileCount": 20,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
@@ -12,7 +12,7 @@
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "8208f796f62dc193190268d54e6f986cc25f607e243280cb184489df32646583"
+      "sha256": "576aa37b7246de82db5407f055e6a4c4acf62f811fcfe978debc3197b28818ef"
     },
     {
       "path": "sdk/ontology/actions.ts",
@@ -20,23 +20,23 @@
     },
     {
       "path": "sdk/ontology/actions/activateScheduledJob.ts",
-      "sha256": "b3e8480668e2ea886404abeeb45efa6f4055f6a384c0d2d235c7c70150ec6ceb"
+      "sha256": "c8cd0f8682c6ba4ee4dde57277e2d7328d57cdb7fe74ef3411f4f5379c1ce4a0"
     },
     {
       "path": "sdk/ontology/actions/approveResourcePlan.ts",
-      "sha256": "00d226bc9d885849414915ce9d1f125459562441638c2b6994382749ec758825"
+      "sha256": "fe89b9394743a05e881f79d59f037e95a68936a31b306dcbb846cf3d913b96ce"
     },
     {
       "path": "sdk/ontology/actions/disableSchedulerAutomation.ts",
-      "sha256": "a15b43de313e1d85699ac5a180f47c49e08c8dc95e356e0f3416ac4bfcca5b63"
+      "sha256": "b44a3bad83d5692aa63cf687340ca11ddfe9b776d823e70997389fdc18930f7d"
     },
     {
       "path": "sdk/ontology/actions/revokeConsentCapability.ts",
-      "sha256": "6be1623314474a40682558cb32434aad569b87ec06c881f4c5f5fd8e8beb40d4"
+      "sha256": "9bc4c85f2be92e4879b63538272a18b5178872f7ff1977a7138f1130c82f24a4"
     },
     {
       "path": "sdk/ontology/actions/sealEncryptedRun.ts",
-      "sha256": "dd9890b6dd8b569fd4becbced69ebbc934d00a603f484730d847d8b349b6e296"
+      "sha256": "073004e628c0f714c48ddb52f5c5d835e6a8e543e569e96c781a42fa8e270ecf"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -48,31 +48,39 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "783fa27441d1ec699352f7d45d0b9c6b391300444c273c7a5cc7519393a5157c"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "6bdcdeb86a5202f0cbfabb2838f9dba9af4e8303e0b06df209781a8fb2ce315e"
+      "sha256": "effd47d58dfa5d712885d2d23b34918f1ba5028b3fb1ce8fc84474bd66582fb8"
     },
     {
       "path": "sdk/ontology/objects/ConsentCapability.ts",
-      "sha256": "aa1fe46b3011356a3c8c7b24e030b8dfae4a0275dd41057df68b37007208cf2d"
+      "sha256": "fc51d0ec05daa3498690c4d1c5176c5f622d96452eb492de3d657cfe6897e8b7"
     },
     {
       "path": "sdk/ontology/objects/EncryptedJobRun.ts",
-      "sha256": "88211b386a84264433e09dc0446c9679e9dd89ce85bcefa445b463f27d8dd034"
+      "sha256": "d7021e3649558b4989f8fd27f272e6bf982ee5271bd027b016ce75ebf8a5a658"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "434c97f0c76471f247f6f9d74e18b93ba479aa7b2f724169895a63c051e2d728"
     },
     {
       "path": "sdk/ontology/objects/ResourceUtilizationPlan.ts",
-      "sha256": "6ce8ea67731495b37df6854960fef68d94227d614847ff602c9be2261bc7ecad"
+      "sha256": "509b15e6c98aa4b71520b530a017ebde64819592048af333ff8a8be6680c8425"
     },
     {
       "path": "sdk/ontology/objects/ScheduledJob.ts",
-      "sha256": "31be12c8d0ec64e94c2d77e5d6ef249bd8cc1369d13be0a9e97aa38d1b6b2f22"
+      "sha256": "9fb3c9d54857826af34d9bb7793a06ab86f60929f3fef74f50b0829b7df967ce"
     },
     {
       "path": "sdk/ontology/objects/SchedulerAutomation.ts",
-      "sha256": "07bfacdceb8dcf231740af05b6fd4e9d3e665ccfe4d611e444b804ce7a8240a7"
+      "sha256": "cb6272e9157c5a1e7eb03a5ae830d58bfda6478ec4792a0796c535c868cf9b04"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "aef2a9091f4b053fcf0fa84c749b8f48cb057ea1d3f99c4eae45b2fd62fa653e"
     },
     {
       "path": "sdk/ontology/queries.ts",

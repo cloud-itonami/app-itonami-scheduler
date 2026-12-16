@@ -2,9 +2,9 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { EncryptedJobRun } from './EncryptedJobRun.js';
-import type { SchedulerAutomation } from './SchedulerAutomation.js';
-import type { ConsentCapability } from './ConsentCapability.js';
 import type { ResourceUtilizationPlan } from './ResourceUtilizationPlan.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,6 +20,7 @@ import type {
 
 export namespace ScheduledJob {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'cronExpression'
     | 'egressPermitted'
@@ -28,20 +29,28 @@ export namespace ScheduledJob {
     | 'governanceStatus'
     | 'isActive'
     | 'jobName'
+    | 'ontologyVerificationState'
     | 'ownerDid'
+    | 'repositoryAnchorId'
     | 'targetMethod'
     | 'targetUrl'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly authorizedJobs: $SingleLinkAccessor<ConsentCapability>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly coveredJobs: $SingleLinkAccessor<ResourceUtilizationPlan>;
-    readonly governedJobs: $SingleLinkAccessor<SchedulerAutomation>;
     readonly parentJob: EncryptedJobRun.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -93,9 +102,21 @@ export namespace ScheduledJob {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'OwnerDid'
      */
     readonly ownerDid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -150,7 +171,7 @@ export interface ScheduledJob extends $ObjectTypeDefinition {
     strictProps: ScheduledJob.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ScheduledJob';
-    description: 'A public, plaintext catalog entry describing a scheduled job: its name, cron expression, target method/URL, and owning DID.';
+    description: 'A public, plaintext catalog entry describing what is scheduled: name, cron expression, target method/URL, and owner DID.';
     displayName: 'Scheduled Job';
     icon: {
       type: 'blueprint';
@@ -159,21 +180,27 @@ export interface ScheduledJob extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      authorizedJobs: $ObjectMetadata.Link<ConsentCapability, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       coveredJobs: $ObjectMetadata.Link<ResourceUtilizationPlan, false>;
-      governedJobs: $ObjectMetadata.Link<SchedulerAutomation, false>;
       parentJob: $ObjectMetadata.Link<EncryptedJobRun, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -225,9 +252,21 @@ export interface ScheduledJob extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'OwnerDid'
        */
       ownerDid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

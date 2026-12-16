@@ -17,25 +17,40 @@ import type {
 
 export namespace ResourceUtilizationPlan {
   export type PropertyKeys =
+    | 'approvedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'estimatedCpuMs'
-    | 'estimatedNetworkBytes'
+    | 'estimatedCpuHours'
+    | 'estimatedStorageGiB'
     | 'executionMode'
     | 'governanceStatus'
     | 'isApproved'
+    | 'ontologyVerificationState'
     | 'planName'
+    | 'planningHorizonDays'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'windowEnd'
-    | 'windowStart';
+    | 'validationDigest';
 
   export interface Links {
-    readonly coveringPlan: ScheduledJob.ObjectSet;
+    readonly parentPlan: ScheduledJob.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ApprovedAt'
+     */
+    readonly approvedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,15 +72,15 @@ export namespace ResourceUtilizationPlan {
     /**
      *   property status: active
      *
-     *   display name: 'EstimatedCpuMs'
+     *   display name: 'EstimatedCpuHours'
      */
-    readonly estimatedCpuMs: $PropType['integer'] | undefined;
+    readonly estimatedCpuHours: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EstimatedNetworkBytes'
+     *   display name: 'EstimatedStorageGiB'
      */
-    readonly estimatedNetworkBytes: $PropType['integer'] | undefined;
+    readonly estimatedStorageGiB: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -87,9 +102,27 @@ export namespace ResourceUtilizationPlan {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'PlanName'
      */
     readonly planName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PlanningHorizonDays'
+     */
+    readonly planningHorizonDays: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -102,18 +135,6 @@ export namespace ResourceUtilizationPlan {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WindowEnd'
-     */
-    readonly windowEnd: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WindowStart'
-     */
-    readonly windowStart: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -144,7 +165,7 @@ export interface ResourceUtilizationPlan extends $ObjectTypeDefinition {
     strictProps: ResourceUtilizationPlan.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ResourceUtilizationPlan';
-    description: 'A planning artifact that forecasts and tracks compute and network resource consumption across scheduled jobs over a time window.';
+    description: 'A plan describing projected resource consumption and allocation for scheduled jobs across compute and storage budgets.';
     displayName: 'Resource Utilization Plan';
     icon: {
       type: 'blueprint';
@@ -153,18 +174,30 @@ export interface ResourceUtilizationPlan extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coveringPlan: $ObjectMetadata.Link<ScheduledJob, true>;
+      parentPlan: $ObjectMetadata.Link<ScheduledJob, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ApprovedAt'
+       */
+      approvedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,15 +219,15 @@ export interface ResourceUtilizationPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EstimatedCpuMs'
+       *   display name: 'EstimatedCpuHours'
        */
-      estimatedCpuMs: $PropertyDef<'integer', 'nullable', 'single'>;
+      estimatedCpuHours: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EstimatedNetworkBytes'
+       *   display name: 'EstimatedStorageGiB'
        */
-      estimatedNetworkBytes: $PropertyDef<'integer', 'nullable', 'single'>;
+      estimatedStorageGiB: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,9 +249,27 @@ export interface ResourceUtilizationPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'PlanName'
        */
       planName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PlanningHorizonDays'
+       */
+      planningHorizonDays: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,18 +282,6 @@ export interface ResourceUtilizationPlan extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WindowEnd'
-       */
-      windowEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WindowStart'
-       */
-      windowStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
     rid: 'ri.ResourceUtilizationPlan';
     status: 'ACTIVE';

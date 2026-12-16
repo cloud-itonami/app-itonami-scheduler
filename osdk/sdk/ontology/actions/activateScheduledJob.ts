@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace activateScheduledJob {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -59,8 +65,20 @@ export namespace activateScheduledJob {
       nullable: false;
       type: 'string';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     ownerDid: {
       displayName: 'OwnerDid';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -92,9 +110,11 @@ export namespace activateScheduledJob {
   };
 
   /**
-   * Sets the isActive property to true, enabling the scheduler runtime to begin firing the job according to its cron expression.
+   * Activates a scheduled job, enabling its cron expression to fire outbound invocations.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly cronExpression: ActionParam.PrimitiveType<'string'>;
@@ -111,7 +131,11 @@ export namespace activateScheduledJob {
 
     readonly jobName: ActionParam.PrimitiveType<'string'>;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly ownerDid?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly targetMethod: ActionParam.PrimitiveType<'string'>;
 
@@ -125,7 +149,7 @@ export namespace activateScheduledJob {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Sets the isActive property to true, enabling the scheduler runtime to begin firing the job according to its cron expression.
+     * Activates a scheduled job, enabling its cron expression to fire outbound invocations.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: activateScheduledJob.Params,
@@ -140,12 +164,13 @@ export namespace activateScheduledJob {
 }
 
 /**
- * Sets the isActive property to true, enabling the scheduler runtime to begin firing the job according to its cron expression.
+ * Activates a scheduled job, enabling its cron expression to fire outbound invocations.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} cronExpression
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
@@ -154,7 +179,9 @@ export namespace activateScheduledJob {
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
  * @param {ActionParam.PrimitiveType<"string">} jobName
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} [ownerDid]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} targetMethod
  * @param {ActionParam.PrimitiveType<"string">} [targetUrl]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
@@ -163,7 +190,7 @@ export namespace activateScheduledJob {
 export interface activateScheduledJob extends ActionDefinition<activateScheduledJob.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'activateScheduledJob';
-    description: 'Sets the isActive property to true, enabling the scheduler runtime to begin firing the job according to its cron expression.';
+    description: 'Activates a scheduled job, enabling its cron expression to fire outbound invocations.';
     displayName: 'Activate Scheduled Job';
     modifiedEntities: {
       ScheduledJob: {

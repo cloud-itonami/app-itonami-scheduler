@@ -13,6 +13,8 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   ConsentCapability,
   EncryptedJobRun,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   ResourceUtilizationPlan,
   ScheduledJob,
   SchedulerAutomation,
